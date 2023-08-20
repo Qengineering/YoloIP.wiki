@@ -1,4 +1,4 @@
-# Welcome to the YoloCam Wiki!
+# Welcome to the YoloIP Wiki!
 ![output image]( https://qengineering.eu/github/YoloIPAdGitAd.webp )
 **The Raspberry Pi 4 AI-powered monitor, connected to IP surveillance cameras with live feed, email notification and event-triggered GPIO/URL.**<br><br>
 ## Legacy camera stack
