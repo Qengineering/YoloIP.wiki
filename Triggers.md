@@ -5,59 +5,39 @@ A trigger warns you when a particular object is detected. There are two types of
 
 Different triggers can be combined. <br/><br/>
 The trigger files are found at `/mnt/WRdisk/`.<br/>
-The `/mnt/WRdisk/` location is the only folder which can be written even with the overlay function active. All the other folders will not hold their data after a reboot. See the [overlay](https://github.com/Qengineering/RPiMotionCam/wiki) item for more information.<br/><br/>
-:point_right: Because the triggers are loaded during booting, changes will not take effect until you restart the YoloCam.<br><br>
-![output image](https://qengineering.eu/images/WRdiskYoloCam.png)<br/><br/>
+The `/mnt/WRdisk/` location is the only folder which can be written even with the overlay function active. All the other folders will not hold their data after a reboot. See the [overlay](https://github.com/Qengineering/YoloIP/wiki/Overlay) item for more information.<br/><br/>
+:point_right: Because the triggers are loaded during booting, changes will not take effect until you restart the YoloIP.<br><br>
+![output image](https://qengineering.eu/github/TriggersYoloIP.webp)<br/><br/>
 
-### Recording trigger
-Recoding triggers are listed in the comma-separated `TrigRec.csv` file. The file has the following structure.<br/>
-| Label | Probability | Move |Area|
-| ----  | ----------- | ---- | -- |
+### Email Trigger
+Email triggers are listed in the comma-separated `TrigMail<x>.csv` file, where <x> stands for the camera number. The file has the following structure.<br/>
+| Label | Probability | Move |Area|Prio |
+| ----  | ----------- | ---- | -- | --- |
 
 **Label**<br/>&nbsp;&nbsp;&nbsp;&nbsp;One of 80 different objects to detect. For example 'car' or 'horse'. Upper or lower case doesn't matter.<br/>
 **Probability**<br/>&nbsp;&nbsp;&nbsp;&nbsp;The probability indicates how well the object is recognized. The lower this number, the more likely a mistake occurs, for instance, a car instead of a truck.<br/>
 **Move**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Indicates the movement of the object. The parameter allows you to filter out static objects, for example, parked cars. Zero (0) disables the parameter.<br/>
-**Area**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Represents the ratio of the area of the recognized object to the entire image. Very small objects of a few pixels can be filtered out in this way.
-#### Record csv example
-```
-person , 50 , 10.5 , 0.5  
-car    , 50 , 20.0 , 0.8   
-bicycle, 50 , 5.5 , 0.5 
-```
-A recording can start when a person, a car or a bicycle is recognized in the camera scene.<br/>
-Each object needs to fulfil additional conditions before it fires a trigger. First, they all have a minimal 50% probability.<br/>
-The second condition is movement. A person has to move 10.5%, a car 20.0% and a bicycle only 5.5%. These figures are found by trial and error.<br/>
-The last condition is the size of the scene. A person needs to occupy 0.5% of the scene (640 x 480 x 0.005 = 1536 pixels). Smaller sizes are too unreliable.<br/>
-A car needs to be 0.8% before it's been detected. And a bicycle 0.5% again.<br/><br/>
-As soon as a trigger is activated, a recording is started, if no recording was already running.<br/>
-The recording stops when all triggers are inactive or when the maximum record duration is met (setting _rec_max_time_).<br/>
-Note, the recording will prolong some extra seconds (setting _prolong_).<br/><br/>
-There may be more identical objects detected, five cars for instance. In that case, each object is tested individually against the trigger conditions. As soon as one meets, the trigger fires.
-
-### Email trigger
-Email triggers are listed in the comma separated `TrigMail.csv` file. The file has the following structure.<br/>
-| Label | Probability | Move |Area|Prio |
-| ----  | ----------- | ---- | -- | --- |
-
-**Prio**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Prioritize the events. A higher priority event can still send an email even if sending is blocked by a lower priority trigger. Remember, once an email is sent, there is a brief time before a next email can be sent, set by the setting _no_sec_mail_. This blocking mechanism is now governed by the priority scheme.
+**Area**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Represents the ratio of the area of the recognized object to the entire image. Very small objects of a few pixels can be filtered out in this way.<br>
+**Prio**<br/>&nbsp;&nbsp;&nbsp;&nbsp;Prioritize the events. A higher priority event can still send an email even if sending is blocked by a lower priority trigger. Remember, once an email is sent, there is a brief time before the next email can be sent, set by the setting _no_sec_mail_. This blocking mechanism is now governed by the priority scheme.
 #### Email csv example
 ```
-person , 50 , 10.5 , 0.5 , 2  
+person , 50 , 10.5, 0.5 , 2  
 person , 50 , 10.5 , 50.0 , 10 
-car    , 50 , 20.0 , 0.8 , 1  
+car    , 50 , 20.0, 0.8 , 1  
 truck  , 50 , 20.0 , 0.8 , 1  
 bicycle, 50 , 5.5 , 0.5 , 2 
 ```
-Almost identical to the recording triggers. Only in this case we add the extra _prio_ parameter.<br/><br/>
-An email is sent when a car or a truck enters the scene. At that time, sending a second email is temporarily blocked.<br/>
-As explained above, only a trigger with a higher prio (person or bicycle) can overrule the blockage.<br/><br/>
-In this example, you see two definitions for a person. The first rule refers to daily events, such as passers-by at a distance, given the area condition of 0.5. The second rule describes a person filling the entire image (area > 50). Say, someone at your door. Give this rule a very high prio, and you are sure an email will always send to you.<br/><br/>
-Since the trigger algorithm ignores the _prio_ condition, you can use the email CSV list for your recordings if you prefer.<br/><br>
+A recording can start when a person, a car, a truck or a bicycle is recognized in the camera scene.<br/>
+Each object needs to fulfil additional conditions before it fires a trigger. First, they all have a minimal 50% probability.<br/>
+The second condition is movement. A person has to move 10.5%, a car 20.0% and a bicycle only 5.5%. These figures are found by trial and error.<br/>
+The next condition is the size of the scene. A person needs to occupy 0.5% of the scene (640 x 480 x 0.005 = 1536 pixels). Smaller sizes are too unreliable.<br/>
+A car needs to be 0.8% before it's been detected. And a bicycle 0.5% again.<br/><br/>
+In this example, you see two definitions for a person. The first rule refers to daily events, such as passers-by at a distance, given the area condition of 0.5.<br>The second rule describes a person filling the entire image (area > 50). Say, someone at your door. Give this rule a very high prio, and you are sure an email will always send to you.<br/><br/>
 Preview of an email. In the diagram, Prio 0 means not active.<br>
 ![output image](https://qengineering.eu/images/EmailExampleYoloCam2.png)<br/><br/>
 
-### GPIO trigger
-GPIO triggers are listed in the comma separated `TrigGPIO.csv` file. The file has the following structure.<br/>
+### GPIO Trigger
+GPIO triggers are listed in the comma-separated `TrigGPIO<x>.csv` file, where <x> stands for the camera number. The file has the following structure.<br/>
 | Label | Probability | Move |Area|Delay|Prolong|Pin|Inv|
 | ----  | ----------- | ---- | -- | --- | ----- | --- | --- |
 
@@ -73,13 +53,13 @@ car   , 50 , 2.5 , 0.5 , 0 , 5 , 8 , 1
 Two rules. The first set pin 7 (`Pin=7`) high (`Inv=0`) when a person is detected. The person must be in the picture for at least 1 second (`Delay=1`). The pin remains high for 5 seconds when no person (or persons) are recognized (`Prolong=5`). The person may stand still (`Move=0`).<br>
 The second rule set pin 8 (`Pin=8`) low (`Inv=1`) when a driving car is detected.<br><br>
 
-### URL trigger
-URL triggers are listed in the comma separated `TrigGPIO.csv` file. The file is identical to the GPIO structure with two supplementary fields.<br/>
+### URL Trigger
+URL triggers are also listed in the comma-separated `TrigGPIO<x>.csv` file. The file is identical to the GPIO structure with two supplementary fields.<br/>
 | Label | Probability | Move |Area|Delay|Prolong|Pin|Inv|URL on|URL off|
 | ----  | ----------- | ---- | -- | --- | ----- | --- | --- | --- | --- |
 
 **URL on**<br/>&nbsp;&nbsp;&nbsp;&nbsp;The URL address used when a trigger is set active.<br>
-**URL off**<br/>&nbsp;&nbsp;&nbsp;&nbsp;The URL address used when a trigger is resets, after being set active.
+**URL off**<br/>&nbsp;&nbsp;&nbsp;&nbsp;The URL address used when a trigger resets after being set active.
 #### URL csv example
 ```
 person, 50 ,    0 ,  0.5 , 1  , 0 , 100 , 0 , https://www.example.com/begin
