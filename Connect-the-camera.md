@@ -34,5 +34,12 @@ Go to the menu option `Open Network Stream...`<br><br>
 ![output image](https://qengineering.eu/github/VLC_stream_menu.png)<br><br>
 Here, enters the pipeline proceed by the user name and password, as shown below.<br><br>
 ![output image](https://qengineering.eu/github/VLC_stream_address.png)<br><br>
+Another way of testing, if the RTSP steam is suitable for the Raspberry Pi, is using our [TestIPcam](https://github.com/Qengineering/YoloIP/wiki/usr-local-bin) tool. For example:
+```
+TestIPcam "rtsp://admin:L239A796@192.168.178.39:544/cam/realmonitor?channel=1&subtype=0"
+```
+Please note the double quotes around the address. It guarantees that the ampersand is not used as an escape character.<br><br>
+![output image](https://qengineering.eu/github/TestIPcam.webp)<br><br>
+
 Our IMOU camera also supports low-resolution streams. Instead of `subtype=0`, you can define `subtype=1`. Downscaling to 640 x 480 gives you 12 FPS when analyzed by YoloIP. Hence the comment that you can connect up to 8 cameras.<br><br>
 ![output image](https://qengineering.eu/github/IMOU_cropped.png)<br><br>
