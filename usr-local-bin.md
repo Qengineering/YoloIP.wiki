@@ -3,13 +3,13 @@
 The programs found at `/usr/local/bin`
 | Program |  Description |
 | ------- |  ----------- |
-| Alive | The software watchdog. |
+| Alive | The software [watchdog](https://github.com/Qengineering/YoloIP/wiki/Alive). |
 | ff* | FFmpeg tools (don't remove). |
 | gpio | WiringPi software. |
 | opencv* | OpenCV executables (don't remove). |
 | setup_vars_opencv4.sh | OpenCV script (don't remove). |
 | StartCam.sh | Start script, see [auto start](https://github.com/Qengineering/YoloIP/wiki/Autostart). |
-| TestIPcam | The RTSP test application. |
+| TestIPcam | The RTSP [test application](https://github.com/Qengineering/YoloIP/wiki/Connect-the-camera). |
 | YoloIPcam | The YoloIP application. |
 
 ### StartCam.sh
