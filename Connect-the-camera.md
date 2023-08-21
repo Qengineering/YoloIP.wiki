@@ -1,16 +1,16 @@
 ### How to connect your camera.
 YoloIP works with IP cameras, which send their footage over ethernet via the RTSP protocol (Real Time Streaming Protocol).
 Connecting the camera boils down to two questions: what is the IP address, and does it use a suitable RTSP protocol?
-##### Preformance.
-The GPU hardware process the H264/H265 video stremas. It frees up your CPU to do the AI tasks.<br>
+##### Performance.
+The GPU hardware processes the H264/H265 video streams. It frees up your CPU to do the AI tasks.<br>
 At some point, however, frames must be transferred to the CPU domain to be processed. The larger your resolution, the more time-consuming the memory transfers from GPU to CPU are. The neural network only works with 416 x 416 images. The CPU reduces larger images to this size.<br>
 In practice, a 640x480 stream requires only 4% CPU overhead, while a 1920x1080 consumes 30%. Needless to say, you can't expect to handle many cameras at this resolution.
 On the other hand, with small 640 x 480 images, up to eight cameras still deliver acceptable performance. (~1FPS for each camera).<br><br>
 Tip.<br>
 Some IP cameras have two streams: high resolution and low resolution. If possible, connect the low resolution. It has a huge positive impact on the overall performance of the YoloIP app.
 ##### Find the IP address.
-If you have a home brewed RTSP camera, for instance, a [Raspberry Pi streaming RTSP](https://qengineering.eu/install-gstreamer-1.18-on-raspberry-pi-4.html), you know the address in the network.<br>
-To obtain the IP address of commercial surveillance cameras, is more difficult.<br>
+If you have a home-brewed RTSP camera, for instance, a [Raspberry Pi streaming RTSP](https://qengineering.eu/install-gstreamer-1.18-on-raspberry-pi-4.html), you know the address in the network.<br>
+To obtain the IP address of commercial surveillance cameras is more difficult.<br>
 We need the camera to support the ONVIF standard. Most popular cameras, like IMOU or Hikvision, do nowadays.
 To get the IP address you need to connect the camera to your home network and start the ONVIFViewer tool.<br>
 You can find the tool on our SD card.<br><br>
@@ -22,7 +22,7 @@ $ flatpak run net.meijn.onvifviewer
 Use the 'add' button (_**+**_) and let the program automatically scan the network for ONVIF cameras.<br><br>
 ![output image]( https://qengineering.eu/github/ONVIF_add.png )<br><br>
 Once found, enter your username and password. It should show you a preview of when it succeeded.<br>
-If no camera is listed then start to worry as it looks like you don't have an ONVIF compliant camera on your network. (Obviously if you have a Raspberry Pi streaming it will not be recognized as an ONVIF camera).<br><br>
+If no camera is listed then start to worry as it looks like you don't have an ONVIF-compliant camera on your network. (Obviously, if you have a Raspberry Pi streaming it will not be recognized as an ONVIF camera).<br><br>
 ![output image]( https://qengineering.eu/github/ONVIF_view.png )<br><br>
 Now you have the IP address of the camera. The next step is to determine the pipeline giving you access to the video stream. A pipeline is a command line used by GStreamer or FFmpeg software to configure the connection to the camera. Usually, the camera manufacturer's service page or Google is the source used to get the information.
 You can also use a Windows PC tool, the ONVIF Device Manager.<br><br>
