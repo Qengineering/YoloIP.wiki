@@ -26,8 +26,8 @@ watchdog-device = /dev/watchdog
 # uncomment max load
 max-load-1 = 24
 ```
-
-![image](https://user-images.githubusercontent.com/44409029/124446101-64b3f600-dd80-11eb-9385-eee4fd730268.png)<br/><br/>
+![image](https://github.com/Qengineering/YoloIP/assets/44409029/9c760ae6-185b-4990-8c32-f9bd0fe215b5)<br>
+![image](https://github.com/Qengineering/YoloIP/assets/44409029/a4a14b7e-8f8b-4b2c-8549-1bbe4d8d1aa8)<br><br>
 4) Enable the service
 ```
 $ sudo systemctl enable watchdog
@@ -35,5 +35,5 @@ $ sudo systemctl start watchdog
 $ sudo systemctl status watchdog
 
 ```
-![image](https://user-images.githubusercontent.com/44409029/124447227-74800a00-dd81-11eb-9c47-bee6b2b84bc1.png)<br/><br/>
-5) Success! <br/><br/>
+5) Success! <br/>
+![image](https://github.com/Qengineering/YoloIP/assets/44409029/ccdfd91b-e4bf-42b3-a594-16917474a88c)
