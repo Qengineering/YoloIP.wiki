@@ -22,11 +22,18 @@ $ sudo apt-get install watchdog
 ```
 $ sudo nano /etc/watchdog.conf
 # enable the device
-
+watchdog-device = /dev/watchdog
+# uncomment max load
+max-load-1 = 24
 ```
 
 ![image](https://user-images.githubusercontent.com/44409029/124446101-64b3f600-dd80-11eb-9385-eee4fd730268.png)<br/><br/>
-4) Give your key, and wait a couple of seconds to let the RPi establish the connection.<br/><br/>
+4) Enable the service
+```
+$ sudo systemctl enable watchdog
+$ sudo systemctl start watchdog
+$ sudo systemctl status watchdog
+
+```
 ![image](https://user-images.githubusercontent.com/44409029/124447227-74800a00-dd81-11eb-9c47-bee6b2b84bc1.png)<br/><br/>
 5) Success! <br/><br/>
-![image](https://user-images.githubusercontent.com/44409029/124446775-063b4780-dd81-11eb-9fd8-2d597ad31cee.png)
