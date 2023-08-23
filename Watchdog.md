@@ -1,9 +1,19 @@
-## WiFi.
+## Watchdog.
 
-Since everyone has a unique password on their WiFi connection, we have not activated the WiFi.<br/>
-To enable the wireless LAN to follow the next steps:<br/>
+It might happen that your Raspberry Pi stops working for no reason at all. The screen is frozen, mouse nor the keyboard is working.<br>
+Even our _Alive_ safeguard can't restart the Rpi.<br>
+That's why we advise you to use the watchdog found in the Raspberry Pi hardware; it's the only way to get the RPi up and running again.<br>
 
-1) Left-click on the Ethernet symbol.<br/><br/>
+### Install the watchdog.
+1) Enable the watchdog in the configuration by adding an extra line at the end.
+```
+$ sudo nano /boot/config.txt
+# add 
+dtparam=watchdog=on
+# save and close with <Ctrl>+<X>, <Y>, <Enter>
+```
+
+
 ![image](https://user-images.githubusercontent.com/44409029/124445112-8eb8e880-dd7f-11eb-80e6-121dc31fd0b8.png)<br/><br/>
 2) Click "Turn on wireless LAN", and wait a few seconds. Your RPi will scan for available networks.<br/><br/>
 ![image](https://user-images.githubusercontent.com/44409029/124445876-39310b80-dd80-11eb-97ff-1ef8f8c477e8.png)<br/><br/>
