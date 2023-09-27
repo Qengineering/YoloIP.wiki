@@ -5,7 +5,7 @@ We use Gmail as it can forward your emails to any other address.
 
 If you like to install this email engine on another RPi, here are the steps.<br/>
 ```
-$ sudo apt-get install msmtp ca-certificates
+$ sudo apt-get install mutt
 ```
 ## Less secure apps
 Before you can send an email to any address, you must register your app with Google. The Raspberry Pi does not meet all of Google's security requirements. To better protect your Google account from hackers, the Raspberry Pi gets its own unique password. With this password, it can only send emails to Gmail, not open your entire Google account.<br/><br/>
@@ -17,29 +17,39 @@ The next step is to generate the password by giving the Raspberry Pi an appropri
 ![output image]( https://qengineering.eu/images/AppName.jpg )<br/>
 ![output image]( https://qengineering.eu/images/AppYolo.jpg )<br/>
 ![output image]( https://qengineering.eu/images/AppWord.jpg )<br/>
-Your password must be entered in the `/etc/msmtprc` file. By the way, the used `gbxcthxuwxppxoxh` is just an example.
-### msmtprc
+Your password must be entered in the `~/.mutt/muttrc` file. By the way, the used `gbxcthxuwxppxoxh` is just an example.
+### mutt
 ```
-$ sudo nano /etc/msmtprc
+$ mkdir -p ~/.mutt/cache/headers
+$ mkdir ~/.mutt/cache/bodies
+$ touch ~/.mutt/certificates
+$ touch ~/.mutt/muttrc
+$ sudo nano ~/.mutt/muttrc
 ```
 ```
-account default
-host smtp.gmail.com
-port 587
-logfile /tmp/msmtp.log
-tls on
-tls_starttls on
-tls_trust_file /etc/ssl/certs/ca-certificates.crt
+set from = "username@gmail.com"
+set realname = "YoloIP camera"
 
-auth login
-user username@gmail.com
-password thepassword
-from First Last Name
+# SMTP settings
+set smtp_url = "smtps://username@smtp.gmail.com"
+set smtp_pass = "<mailbox password>"
+
+# Remote Gmail folders
+set folder = "imaps://imap.gmail.com/"
+set spoolfile = "+INBOX"
+set postponed = "+[Gmail]/Drafts"
+set trash = "+[Gmail]/Trash"
+
+# Mailbox location in RAM
+set record = "/dev/shm/sent"
+
+# Sending HTML mails
+set content_type = "text/html"
 ```
 ![output image]( https://qengineering.eu/images/Email_google2.webp )<br/><br/>
 Close with `<Ctrl>+<X>, <Y>, <Enter>`. <br/><br/>
 Now you can test the connection with the next command:<br/>
 ```
-echo -e "Subject: Test Mail\r\n\r\nThis is a test mail" |msmtp --from=default -t johndoe123@his_mail.us
+mutt -s "My Title" - johndoe123@his_mail.us < ./body.html
 ```
 Of course, you have to replace _johndoe123@his_mail.us_ with your own email address.<br/>
