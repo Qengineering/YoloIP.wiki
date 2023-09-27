@@ -46,7 +46,7 @@ set record = "/dev/shm/sent"
 # Sending HTML mails
 set content_type = "text/html"
 ```
-![output image]( https://qengineering.eu/images/Email_google2.webp )<br/><br/>
+![output image]( https://qengineering.eu/github/Mutt2.png )<br/><br/>
 Close with `<Ctrl>+<X>, <Y>, <Enter>`. <br/><br/>
 Now you can test the connection with the next command:<br/>
 ```
