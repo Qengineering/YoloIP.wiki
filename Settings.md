@@ -12,6 +12,7 @@ You have the following settings:<br/>
 | email | none | Your personal e-mail address where the e-mails will be sent. `None` disables email notifications. |
 | gmail | none | Your Gmail account is used for re-directing emails. |
 | no_sec_mail | 90 | After an email is sent, no second email within `x` seconds.<br/>(No need for an avalanche of emails once your kid has let the dog loose in the backyard). |
+| attachment | 1 | `1` the frame emailing a trigger, is attached. `0` disables only the attachment, not the mail | 
 | print_out | 1 | `1` prints the detected objects on the terminal screen, `0` disables printing. |
 | show_out | 1 | `1` shows the thumbnails on the screen, and `0` hides the window. |
 | guard_temp | 1 |`1` activates overheating protection (above 75 °C, fewer frames are analyzed), and '0' disables protection.|
