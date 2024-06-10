@@ -39,14 +39,14 @@ Before you can start the application by clicking the icon, you need to allow act
 Go to menu option `Edit->Preferences`, here check `Don't ask options on launch executable file`<br/>
 ![output image]( https://qengineering.eu/images/IconStartExploderMotion.webp )<br/>
 ## Menu icon
-The menu entry is defined in `/usr/share/applications/motion-cam.desktop`<br/>
+The menu entry is defined in `/usr/share/applications/YoloIPcam.desktop`<br/>
 ```
 [Desktop Entry]
 Name=Yolo IP camera
 GenericName=Yolo IP camera
 Comment=Yolo IP camera
 Exec=lxterminal -e /usr/local/bin/YoloIPcam
-Icon=/home/pi/software/YoloRpiCam/YoloIPCamIcon.png
+Icon=/home/pi/software/YoloIPCam/YoloIPCamIcon.png
 Categories=AudioVideo;
 Terminal=false
 Type=Application
